@@ -5,13 +5,39 @@ const ui = { route: 'home', month: ymNow(), solFilter: 'all', importData: null }
 
 /* التنقل: زوّد بند جديد هنا وبس — الشريط السفلي بيتظبط لوحده */
 const NAV = [
-  { r: 'home', ico: '🏠', key: 'nav_home' },
-  { r: 'month', ico: '📅', key: 'nav_month' },
-  { r: 'bills', ico: '🧾', key: 'nav_bills' },
-  { r: 'jam', ico: '🤝', key: 'nav_jam' },
-  { r: 'sol', ico: '💡', key: 'nav_sol' },
-  { r: 'more', ico: '⋯', key: 'nav_more' }
+  { r: 'home', ico: 'home', key: 'nav_home' },
+  { r: 'month', ico: 'month', key: 'nav_month' },
+  { r: 'bills', ico: 'bills', key: 'nav_bills' },
+  { r: 'jam', ico: 'jam', key: 'nav_jam' },
+  { r: 'sol', ico: 'sol', key: 'nav_sol' },
+  { r: 'more', ico: 'more', key: 'nav_more' }
 ];
+/* أيقونات SVG بسيطة — مش إيموجي، عشان تطلع زي ما هي على كل الأجهزة */
+const ICONS = {
+  home: '<path d="M3 10.6 12 3.4l9 7.2"/><path d="M5.2 9.6V20.6h13.6V9.6"/>',
+  month: '<rect x="3" y="4.8" width="18" height="15.6" rx="3"/><path d="M3 9.8h18M8 3v3.4M16 3v3.4"/>',
+  bills: '<path d="M6 3.4h12v17.2l-3-1.9-3 1.9-3-1.9-3 1.9z"/><path d="M9.4 8.6h5.2M9.4 12.2h5.2"/>',
+  jam: '<circle cx="9" cy="8.2" r="3"/><path d="M3.6 20c0-3 2.4-5.2 5.4-5.2s5.4 2.2 5.4 5.2"/><path d="M16 5.6a2.6 2.6 0 0 1 0 5.2"/><path d="M16.6 15.2c2.3.5 3.8 2.2 3.8 4.8"/>',
+  sol: '<path d="M12 3.2a6 6 0 0 0-3.6 10.8c.4.3.6.7.6 1.1v.7h6v-.7c0-.4.2-.8.6-1.1A6 6 0 0 0 12 3.2z"/><path d="M9.6 18.4h4.8M10.6 21h2.8"/>',
+  more: '<circle cx="5.4" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.6" cy="12" r="1.5"/>',
+  report: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+  cats: '<path d="M20.5 13.4 13 20.9a2 2 0 0 1-2.8 0l-7-7A2 2 0 0 1 2.6 12.4V4.6a2 2 0 0 1 2-2h7.8a2 2 0 0 1 1.4.6l6.7 6.7a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.3"/>',
+  backup: '<path d="M12 3.6v11.2"/><path d="M8 11l4 4 4-4"/><path d="M4.4 17.4v1.6a1.8 1.8 0 0 0 1.8 1.8h11.6a1.8 1.8 0 0 0 1.8-1.8v-1.6"/>',
+  theme: '<circle cx="12" cy="12" r="8.4"/><path d="M12 3.6v16.8a8.4 8.4 0 0 0 0-16.8z" fill="currentColor" stroke="none"/>',
+  info: '<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4M12 7.8v.2"/>',
+  list: '<path d="M4 6.6h16M4 12h16M4 17.4h10"/>'
+};
+function ico(name, size) {
+  const s2 = size || 20;
+  return '<svg class="svg-ico" viewBox="0 0 24 24" width="' + s2 + '" height="' + s2 + '" fill="none" ' +
+    'stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    (ICONS[name] || ICONS.more) + '</svg>';
+}
+function billsWord(n) {
+  if (n === 1) return S.bills_one;
+  if (n === 2) return S.bills_two;
+  return n + ' ' + S.bills_many;
+}
 const SUB_ROUTES = ['report', 'cats', 'backup'];
 
 function navOn(route) {
@@ -22,7 +48,7 @@ function renderNav() {
   const on = navOn(ui.route);
   nav.innerHTML = NAV.map(function (n) {
     return '<button type="button" data-nav="' + n.r + '" class="' + (on === n.r ? 'on' : '') + '">' +
-      '<span class="ico">' + n.ico + '</span><span class="lbl">' + esc(T(n.key)) + '</span></button>';
+      '<span class="ico">' + ico(n.ico) + '</span><span class="lbl">' + esc(T(n.key)) + '</span></button>';
   }).join('');
 }
 function render() {
@@ -39,9 +65,9 @@ function render() {
 /* ---------- قطع مشتركة ---------- */
 function monthNavBar() {
   return '<div class="month-nav">' +
-    '<button type="button" data-act="month-next" aria-label="' + S.next_month + '">‹</button>' +
-    '<div class="mn-lbl">' + esc(monthName(ui.month)) + '</div>' +
     '<button type="button" data-act="month-prev" aria-label="' + S.prev_month + '">›</button>' +
+    '<div class="mn-lbl">' + esc(monthName(ui.month)) + '</div>' +
+    '<button type="button" data-act="month-next" aria-label="' + S.next_month + '">‹</button>' +
     '</div>';
 }
 function kpis(inC, outC, leftC) {
@@ -60,8 +86,8 @@ function txItem(t) {
     '<div class="li-side"><span class="amt ' + (isIn ? 'in' : 'out') + '">' + (isIn ? '+' : '−') + ' ' + fmtMoney(t.amt) + '</span>' +
     '<span class="badge ' + (isIn ? 'ok' : 'mut') + '">' + (isIn ? S.income : S.expense) + '</span></div></div>';
 }
-function emptyBox(emo, text, act, label) {
-  return '<div class="empty"><span class="emo">' + emo + '</span>' + esc(text) +
+function emptyBox(iconName, text, act, label) {
+  return '<div class="empty"><span class="emo">' + ico(iconName, 34) + '</span>' + esc(text) +
     (act ? '<div style="margin-top:12px"><button class="btn small" data-act="' + act + '">' + esc(label) + '</button></div>' : '') +
     '</div>';
 }
@@ -95,7 +121,7 @@ function viewHome() {
   out += '<div class="card tap" data-act="go" data-route="bills"><h2>' + S.due_now +
     (bs.overdueN ? '<span class="badge bad">' + S.overdue + ' ' + fmtMoney(bs.overdueSum) + '</span>' : '') + '</h2>' +
     (bs.openN
-      ? '<div class="note">' + bs.openN + ' ' + S.bills_short + ' — إجمالي <b>' + fmtMoneyCur(bs.dueSum) + '</b>' +
+      ? '<div class="note">' + billsWord(bs.openN) + ' — إجمالي <b>' + fmtMoneyCur(bs.dueSum) + '</b>' +
         (bs.overdueN ? ' (منها ' + bs.overdueN + ' متأخر)' : '') + '</div>'
       : '<div class="note">' + S.nothing_due + '</div>') +
     '</div>';
@@ -109,7 +135,7 @@ function viewHome() {
 
   out += '<div class="card"><h2>' + S.recent +
     (state.tx.length ? '<button class="h-act" type="button" data-act="go" data-route="month">' + S.see_all + '</button>' : '') + '</h2>' +
-    (recent.length ? recent.map(txItem).join('') : emptyBox('📝', S.no_tx, 'add-expense', '＋ ' + S.add_expense)) +
+    (recent.length ? recent.map(txItem).join('') : emptyBox('list', S.no_tx, 'add-expense', '＋ ' + S.add_expense)) +
     '</div>';
 
   out += '<div class="card tap" data-act="go" data-route="sol"><h2>' + S.solutions_title + '</h2>' +
@@ -147,7 +173,7 @@ function viewMonth() {
   out += '<div class="card"><h2>' + S.tx_count + ': ' + tot.count +
     '<button class="h-act" type="button" data-act="go" data-route="report">' + S.month_report + '</button></h2>';
   if (!rows.length) {
-    out += emptyBox('🗓️', S.no_month_tx, 'add-expense', '＋ ' + S.add_expense);
+    out += emptyBox('month', S.no_month_tx, 'add-expense', '＋ ' + S.add_expense);
   } else {
     let lastDay = '';
     rows.forEach(function (t) {
@@ -173,7 +199,7 @@ function viewBills() {
   out += '<div class="card"><h2>' + S.bills_title +
     '<button class="h-act" type="button" data-act="add-bill">＋ ' + S.new_bill + '</button></h2>';
   if (!s.rows.length) {
-    out += emptyBox('🧾', S.no_bills, 'add-bill', '＋ ' + S.new_bill);
+    out += emptyBox('bills', S.no_bills, 'add-bill', '＋ ' + S.new_bill);
   } else {
     s.rows.forEach(function (r) {
       const b = r.bill;
@@ -181,7 +207,7 @@ function viewBills() {
         '<div class="li-main tap" data-act="bill-open" data-id="' + b.id + '">' +
         '<div class="li-title">' + esc(b.name) + ' ' + stateBadge(r.state) + '</div>' +
         '<div class="li-sub">' + S.due_date + ': ' + esc(dateLabel(r.due)) +
-        ' · ' + S.day_label + ' ' + b.due_day + (b.recurring === false ? ' · مرة واحدة' : '') +
+        (b.recurring === false ? ' · مرة واحدة' : '') +
         (b.note ? ' · ' + esc(b.note) : '') + '</div></div>' +
         '<div class="li-side"><span class="amt out">' + fmtMoney(b.amt) + '</span>' +
         '<button class="btn small ' + (r.state === 'paid' ? 'sec' : 'ok') + '" type="button" data-act="bill-paid" data-id="' + b.id + '">' +
@@ -196,9 +222,9 @@ function viewBills() {
 function viewJam() {
   let out = '<div class="card"><h2>' + S.jam_title +
     '<button class="h-act" type="button" data-act="add-jam">＋ ' + S.jam_new + '</button></h2>' +
-    '<div class="note sm">' + S.sol_note_hint.replace(S.sol_note_hint, 'الجمعية سجل لفلوسك مع الناس — الأرقام كلها من اللي إنت مسجّله.') + '</div></div>';
+    '<div class="note sm">' + S.jam_note + '</div></div>';
   if (!state.jam.length) {
-    out += '<div class="card">' + emptyBox('🤝', S.jam_no_jam, 'add-jam', '＋ ' + S.jam_new) + '</div>';
+    out += '<div class="card">' + emptyBox('jam', S.jam_no_jam, 'add-jam', '＋ ' + S.jam_new) + '</div>';
     return out;
   }
   state.jam.forEach(function (j) {
@@ -248,7 +274,7 @@ function viewSol() {
   }).join('') + '</div>';
   const rows = solFiltered(ui.solFilter);
   if (!rows.length) {
-    out += '<div class="card">' + emptyBox('💡', S.sol_no, 'add-sol', '＋ ' + S.sol_new) + '</div>';
+    out += '<div class="card">' + emptyBox('sol', S.sol_no, 'add-sol', '＋ ' + S.sol_new) + '</div>';
     return out;
   }
   rows.forEach(function (s) {
@@ -268,11 +294,11 @@ function viewSol() {
 function viewMore() {
   const themeName = document.documentElement.dataset.theme === 'dark' ? S.theme_dark : S.theme_light;
   return '<div class="card">' +
-    '<button class="linkrow" type="button" data-act="go" data-route="report"><span>📊 ' + S.report + '</span><span class="ar">‹</span></button>' +
-    '<button class="linkrow" type="button" data-act="go" data-route="cats"><span>🏷️ ' + S.categories + '</span><span class="ar">‹</span></button>' +
-    '<button class="linkrow" type="button" data-act="go" data-route="backup"><span>💾 ' + S.backup + '</span><span class="ar">‹</span></button>' +
-    '<button class="linkrow" type="button" data-act="theme"><span>◐ ' + S.theme + '</span><span class="ar">' + themeName + '</span></button>' +
-    '<button class="linkrow" type="button" data-act="about"><span>ℹ️ ' + S.about + '</span><span class="ar">‹</span></button>' +
+    '<button class="linkrow" type="button" data-act="go" data-route="report"><span class="lr">' + ico('report') + S.report + '</span><span class="ar">‹</span></button>' +
+    '<button class="linkrow" type="button" data-act="go" data-route="cats"><span class="lr">' + ico('cats') + S.categories + '</span><span class="ar">‹</span></button>' +
+    '<button class="linkrow" type="button" data-act="go" data-route="backup"><span class="lr">' + ico('backup') + S.backup + '</span><span class="ar">‹</span></button>' +
+    '<button class="linkrow" type="button" data-act="theme"><span class="lr">' + ico('theme') + S.theme + '</span><span class="ar">' + themeName + '</span></button>' +
+    '<button class="linkrow" type="button" data-act="about"><span class="lr">' + ico('info') + S.about + '</span><span class="ar">‹</span></button>' +
     '</div>' +
     '<div class="card"><div class="note">' + S.data_on_device + '</div>' +
     '<div class="note sm" style="margin-top:8px">' + S.version + ' 0.1.0</div></div>';
@@ -288,7 +314,6 @@ function viewReport() {
   const avg = Math.round(tot.out / days);
   const bs = billsSummary(ym);
   const sc = solCounts();
-  const dim = daysInMonth(ym);
   let out = monthNavBar();
   out += '<div class="card"><h2>' + T('report_for', { m: monthName(ym) }) + '</h2>' +
     '<div class="rows">' +
@@ -367,7 +392,7 @@ function viewBackup() {
   out += '<div class="card"><h2>' + S.import_pick + '</h2>' +
     '<div class="note">' + S.import_explain + '</div>' +
     '<input type="file" id="importFile" accept=".json,application/json" style="display:none">' +
-    '<div class="row-actions" style="margin-top:12px"><button class="btn small sec block" type="button" data-act="import-pick">📂 ' + S.import_pick + '</button></div>';
+    '<div class="row-actions" style="margin-top:12px"><button class="btn small sec block" type="button" data-act="import-pick">' + ico('backup', 18) + ' ' + S.import_pick + '</button></div>';
   if (ui.importData) {
     const d = ui.importData;
     out += '<div class="msg info" style="margin-top:12px">' + S.import_summary + ':<br>' +
