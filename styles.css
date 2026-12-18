@@ -143,3 +143,12 @@ html[data-theme="dark"] .round.paid .rn{color:#a7f3d0}
 .file-in{display:block;width:100%;padding:14px;border:2px dashed var(--line);border-radius:14px;background:var(--card);color:var(--mut);font-size:13px;font-weight:700;text-align:center}
 .sol-detail{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.75;margin-top:4px}
 @media (min-width:720px){#main{padding-top:18px}.kpi .big{font-size:22px}}
+
+/* أيقونات SVG */
+.svg-ico{display:block;flex:none}
+#bottomnav button .ico{display:flex;align-items:center;justify-content:center;height:20px;font-size:0}
+.empty .emo{display:flex;justify-content:center;color:var(--mut);opacity:.8;margin-bottom:8px}
+.empty .emo .svg-ico{width:34px;height:34px}
+.linkrow .lr{display:flex;align-items:center;gap:9px;min-width:0}
+.linkrow .lr .svg-ico{color:var(--accent)}
+.quick-add .btn .svg-ico{display:none}
