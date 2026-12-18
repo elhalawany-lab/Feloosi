@@ -1,0 +1,120 @@
+/* فلوسي — كل نصوص الواجهة بالعامية المصرية في مكان واحد */
+'use strict';
+const S = {
+  app: 'فلوسي', sub: 'مدير مالي شخصي',
+  /* التنقل */
+  nav_home: 'الرئيسية', nav_month: 'الشهر', nav_bills: 'الفواتير',
+  nav_jam: 'الجمعية', nav_sol: 'الحلول', nav_more: 'المزيد',
+  /* عام */
+  save: 'اتحفظ', cancel: 'إلغاء', del: 'حذف', edit: 'تعديل', add: 'إضافة',
+  close: 'قفل', ok: 'تمام', yes: 'أيوه', no: 'لأ', confirm: 'متأكد؟',
+  back: 'رجوع', all: 'الكل', none: '—', currency: 'ج.م',
+  amount: 'المبلغ', date: 'التاريخ', note: 'ملاحظة', category: 'الفئة', type: 'النوع',
+  expense: 'مصروف', income: 'دخل', optional: '(اختياري)',
+  today: 'النهاردة', yesterday: 'امبارح',
+  saved: 'اتحفظ', deleted: 'اتحذف', no_data: 'مفيش بيانات',
+  fill_required: 'كمّل الحقول المطلوبة', bad_number: 'الرقم مش مظبوط',
+  /* الرئيسية */
+  add_expense: 'مصروف', add_income: 'دخل', add_expense_sub: 'سجّل اللي دفعته',
+  add_income_sub: 'سجّل اللي دخللك',
+  this_month: 'الشهر ده', money_in: 'الداخل', money_out: 'الخارج', left: 'الباقي',
+  due_now: 'مستحق عليك', nothing_due: 'مفيش حاجة مستحقة عليك',
+  bills_short: 'فاتورة', open: 'افتح',
+  jam_title: 'الجمعية', jam_none: 'مفيش جمعية مسجلة',
+  recent: 'آخر الحركات', no_tx: 'لسه مفيش حركات. اضغط «مصروف» وابدأ.',
+  see_all: 'شوف الكل', solutions_title: 'الحلول',
+  /* الشهر */
+  month_summary: 'ملخص الشهر', biggest_cat: 'أكبر فئة صرف',
+  by_cat: 'الصرف حسب الفئة', no_month_tx: 'مفيش حركات في الشهر ده',
+  tx_count: 'عدد الحركات', month_report: 'تقرير الشهر', prev_month: 'الشهر اللي فات', next_month: 'الشهر اللي جاي',
+  /* الفواتير */
+  bills_title: 'فواتير وأقساط', new_bill: 'فاتورة جديدة', edit_bill: 'تعديل الفاتورة',
+  bill_name: 'اسم الفاتورة', due_day: 'يوم الاستحقاق في الشهر', recurring: 'بتتكرر كل شهر',
+  paid: 'مدفوع', unpaid: 'لسه', overdue: 'متأخر', due_soon: 'قريب',
+  mark_paid: 'علّم مدفوع', undo_paid: 'إلغاء الدفع', due_date: 'تاريخ الاستحقاق',
+  no_bills: 'مفيش فواتير مسجلة. اضغط «فاتورة جديدة».',
+  bills_due_total: 'مستحق الشهر', bills_overdue_total: 'متأخر', bills_paid_total: 'مدفوع',
+  bill_paid_toast: 'اتعلمت مدفوع', bill_unpaid_toast: 'رجعت لسه',
+  day_label: 'يوم', of_month: 'من الشهر',
+  /* الجمعية */
+  jam_new: 'جمعية جديدة', jam_edit: 'تعديل الجمعية', jam_name: 'اسم الجمعية',
+  jam_monthly: 'المبلغ الشهري', jam_members: 'عدد الأفراد', jam_turn: 'دورك رقم',
+  jam_start: 'شهر البداية', jam_total: 'إجمالي الجمعية', jam_paid: 'المدفوع',
+  jam_remaining: 'المتبقي', jam_rounds: 'الأدوار', jam_my_turn_month: 'دورك',
+  jam_turn_now: 'دورك الشهر ده', jam_turn_in: 'باقي {n} شهر على دورك',
+  jam_turn_passed: 'دورك كان في {m}', jam_no_jam: 'مفيش جمعية مسجلة. اضغط «جمعية جديدة».',
+  jam_round_paid: 'الدور اتعلم مدفوع', jam_round_unpaid: 'الدور رجع لسه',
+  jam_per_member: 'لكل فرد', jam_members_short: 'أفراد',
+  /* الحلول */
+  sol_title: 'الحلول', sol_new: 'حل جديد', sol_edit: 'تعديل الحل',
+  sol_head: 'عنوان الحل', sol_details: 'التفاصيل', sol_amount: 'مبلغ مرتبط',
+  sol_status: 'الحالة', sol_st_idea: 'فكرة', sol_st_working: 'شغال عليه', sol_st_done: 'اتعملت',
+  sol_no: 'مفيش حلول مسجلة. اضغط «حل جديد» واكتب اللي في دماغك.',
+  sol_note_hint: 'الحلول مكان للكتابة بس — التطبيق مش بيدّي نصايح مالية.',
+  sol_amount_hint: 'المبلغ هنا للمتابعة بس، ومش بيتحسب في ملخص الشهر ولا في الرصيد.',
+  sol_amount_badge: 'مبلغ مرتبط (مش محسوب)',
+  /* المزيد */
+  more_title: 'المزيد', categories: 'الفئات', backup: 'نسخة احتياطية واستيراد',
+  theme: 'المظهر', theme_light: 'فاتح', theme_dark: 'غامق', about: 'عن التطبيق',
+  report: 'التقرير الشهري', data_on_device: 'كل البيانات محفوظة على جهازك بس (IndexedDB). مفيش سيرفر ومفيش نت مطلوب.',
+  /* الفئات */
+  cats_title: 'الفئات', new_cat: 'فئة جديدة', cat_name: 'اسم الفئة', cat_kind: 'نوع الفئة',
+  cat_builtin: 'أساسية', cat_used: 'مستخدمة في {n} حركة',
+  cat_del_blocked: 'مش هينفع نحذف الفئة دي: فيها {n} حركة مسجلة. غيّر حركاتها الأول أو سيبها.',
+  cat_del_confirm: 'نحذف الفئة «{n}»؟',
+  /* التقرير */
+  report_title: 'تقرير الشهر', report_for: 'تقرير شهر {m}',
+  avg_per_day: 'متوسط الصرف في اليوم', biggest_tx: 'أكبر حركة صرف',
+  bills_state: 'الفواتير في الشهر ده', sol_state: 'الحلول (مش محسوبة في الأرقام)',
+  export_csv: 'تصدير CSV (إكسل)', export_json: 'تصدير JSON',
+  pct_of_out: 'من الصرف',
+  /* النسخ الاحتياطي */
+  backup_title: 'نسخة احتياطية واستيراد',
+  backup_explain: 'النسخة بتحتوي كل حاجة: الحركات، الفئات، الفواتير، الجمعيات، والحلول. خزّنها في مكان آمن.',
+  import_explain: 'اختار ملف نسخة (JSON) من فلوسي. الملف بيتفحص بالكامل قبل أي كتابة — لو تالف، بياناتك الحالية مش هتتغير.',
+  import_pick: 'اختار ملف النسخة', import_summary: 'الملف فيه',
+  import_merge: 'ضم للموجود', import_replace: 'استبدال الكل',
+  import_merge_hint: 'ضم: بيضيف الجديد ويحدّث اللي بنفس الرقم، ومش بيمسح حاجة موجودة.',
+  import_replace_hint: 'استبدال: بيمسح كل اللي عندك ويحط مكانه محتوى الملف. مفيش رجوع بعدها.',
+  import_ok_merge: 'تم الضم: {a} جديد و{b} اتحدّث',
+  import_ok_replace: 'تم الاستبدال: {a} حركة و{c} فئة',
+  import_bad_json: 'الملف مش JSON صالح — مش هيتقرا.',
+  import_bad_shape: 'الملف ده مش نسخة من فلوسي، أو ناقصه حاجات.',
+  import_bad_item: 'فيه {n} سطر في الملف مش مظبوط (مثال: {ex}). مفيش حاجة اتغيرت.',
+  import_empty: 'الملف فاضي من البيانات. مفيش حاجة اتغيرت.',
+  import_read_err: 'مش قادر أقرا الملف ده.',
+  import_no_file: 'اختار ملف الأول.',
+  export_done: 'النسخة نزلت', csv_done: 'ملف الإكسل نزل',
+  /* التحقق */
+  v_amount_empty: 'اكتب المبلغ الأول.',
+  v_amount_zero: 'المبلغ لازم يكون أكبر من صفر.',
+  v_amount_big: 'المبلغ كبير أوي ({v}). راجع الرقم.',
+  v_cat_empty: 'اختار الفئة.',
+  v_date_empty: 'اختار التاريخ.',
+  v_date_bad: 'التاريخ مش مظبوط.',
+  v_name_empty: 'اكتب الاسم.',
+  v_day_bad: 'يوم الاستحقاق لازم يكون من 1 لـ 31.',
+  v_members_bad: 'عدد الأفراد لازم 2 على الأقل.',
+  v_turn_bad: 'دورك لازم يكون رقم من 1 لعدد الأفراد.',
+  v_month_bad: 'اختار شهر البداية.',
+  w_future: 'التاريخ بعيد في المستقبل: {d} (بعد {n} يوم من النهاردة). متأكد إنه صح؟',
+  w_past: 'التاريخ قديم أوي: {d} (قبل النهاردة بـ {n} يوم). متأكد؟',
+  w_high: 'المبلغ {v} أكبر بكتير من العادي في «{c}». المتوسط اللي عندك حوالي {avg} في الحركة (آخر {n} حركة). متأكد؟',
+  w_decimals: 'المبلغ فيه كسور أكتر من قرشين ({raw}). هيتحفظ {v}. متأكد؟',
+  warn_title: 'قبل الحفظ — راجع ده',
+  warn_go: 'كمّل واحفظ', warn_back: 'رجّع أعدّل',
+  /* مساعدة */
+  amount_hint: 'اكتب بالأرقام اللي تريحك: ١٢٥٠ أو 1,250 أو 1250.50',
+  err_title: 'حصلت مشكلة',
+  del_tx_confirm: 'نحذف الحركة دي؟',
+  del_bill_confirm: 'نحذف الفاتورة «{n}»؟ الحركات المسجلة مش هتتأثر.',
+  del_jam_confirm: 'نحذف الجمعية «{n}»؟',
+  del_sol_confirm: 'نحذف الحل «{n}»؟',
+  saved_offline: 'شغال أوفلاين',
+  version: 'الإصدار'
+};
+function T(k, vars) {
+  let s = S[k] == null ? k : S[k];
+  if (vars) Object.keys(vars).forEach(function (v) { s = s.replace(new RegExp('\\{' + v + '\\}', 'g'), vars[v]); });
+  return s;
+}
