@@ -152,3 +152,11 @@ html[data-theme="dark"] .round.paid .rn{color:#a7f3d0}
 .linkrow .lr{display:flex;align-items:center;gap:9px;min-width:0}
 .linkrow .lr .svg-ico{color:var(--accent)}
 .quick-add .btn .svg-ico{display:none}
+
+/* زر التحديث في الهيدر */
+.upd-btn{width:auto;min-width:42px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;white-space:nowrap}
+.upd-btn .upd-ic{display:inline-block;font-size:17px;line-height:1}
+.upd-btn.busy .upd-ic{animation:updspin .9s linear infinite}
+.upd-btn:disabled{opacity:.75}
+@keyframes updspin{to{transform:rotate(360deg)}}
+@media (max-width:359px){.upd-btn .upd-lbl{display:none}}
