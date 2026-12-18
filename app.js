@@ -100,7 +100,7 @@ function showAbout() {
   const box = openModal(
     '<h3>' + S.app + '</h3>' +
     '<div class="note">' + S.sub + ' — ' + S.data_on_device + '</div>' +
-    '<div class="note sm" style="margin-top:10px">' + S.version + ' 0.1.0</div>' +
+    '<div class="note sm" style="margin-top:10px">' + S.version + ' ' + esc(APP_VERSION) + '</div>' +
     '<div class="note sm" style="margin-top:10px">التطبيق بيسجّل ويلخّص بس: مفيش نصايح مالية، ولا حسابات فوائد، ولا ربط بنوك.</div>' +
     '<div class="row-actions"><button class="btn" id="abOk">' + S.ok + '</button></div>'
   );
@@ -122,6 +122,8 @@ async function boot() {
   try { t = localStorage.getItem('feloosi.theme') || 'light'; } catch (e) {}
   applyTheme(t);
   document.getElementById('themeBtn').addEventListener('click', function () { toggleTheme(); render(); });
+  const upd = document.getElementById('updBtn');
+  if (upd) upd.addEventListener('click', checkForUpdate);
   document.getElementById('main').addEventListener('click', onMainClick);
   document.getElementById('main').addEventListener('change', function (e) {
     if (e.target && e.target.id === 'importFile') {
