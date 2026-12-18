@@ -142,10 +142,9 @@ async function boot() {
     return;
   }
   render();
+  /* التسجيل من غير انتظار حدث load: boot بيشتغل بعد DOMContentLoaded، وload ممكن يكون فات */
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
-    });
+    try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
   }
 }
 document.addEventListener('DOMContentLoaded', boot);
