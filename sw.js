@@ -1,5 +1,5 @@
 /* فلوسي — service worker: أوفلاين كامل بعد أول فتح */
-const CACHE = 'feloosi-v1';
+const CACHE = 'feloosi-v2';
 const ASSETS = [
   './',
   'index.html',
@@ -10,7 +10,9 @@ const ASSETS = [
   'app-backup.js',
   'app-forms.js',
   'app-views.js',
+  'app-update.js',
   'app.js',
+  'version.json',
   'manifest.webmanifest',
   'icon-192.png',
   'icon-512.png'
@@ -32,6 +34,8 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
+  /* طلبات التحقق من النسخة لازم تروح للسيرفر نفسه، مش الكاش */
+  if (url.searchParams.has('nocache')) return;
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(resp => {
       const copy = resp.clone();
