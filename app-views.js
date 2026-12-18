@@ -301,7 +301,7 @@ function viewMore() {
     '<button class="linkrow" type="button" data-act="about"><span class="lr">' + ico('info') + S.about + '</span><span class="ar">‹</span></button>' +
     '</div>' +
     '<div class="card"><div class="note">' + S.data_on_device + '</div>' +
-    '<div class="note sm" style="margin-top:8px">' + S.version + ' 0.1.0</div></div>';
+    '<div class="note sm" style="margin-top:8px">' + S.version + ' ' + esc(APP_VERSION) + '</div></div>';
 }
 
 /* ---------- التقرير ---------- */
