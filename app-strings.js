@@ -45,6 +45,8 @@ const S = {
   jam_turn_passed: 'دورك كان في {m}', jam_no_jam: 'مفيش جمعية مسجلة. اضغط «جمعية جديدة».',
   jam_round_paid: 'الدور اتعلم مدفوع', jam_round_unpaid: 'الدور رجع لسه',
   jam_per_member: 'لكل فرد', jam_members_short: 'أفراد',
+  jam_note: 'الجمعية سجل لفلوسك مع الناس — كل رقم هنا من اللي إنت مسجّله.',
+  bills_one: 'فاتورة واحدة', bills_two: 'فاتورتين', bills_many: 'فاتورة',
   /* الحلول */
   sol_title: 'الحلول', sol_new: 'حل جديد', sol_edit: 'تعديل الحل',
   sol_head: 'عنوان الحل', sol_details: 'التفاصيل', sol_amount: 'مبلغ مرتبط',
