@@ -124,7 +124,8 @@ async function boot() {
   document.getElementById('themeBtn').addEventListener('click', function () { toggleTheme(); render(); });
   const upd = document.getElementById('updBtn');
   if (upd) upd.addEventListener('click', checkForUpdate);
-  document.getElementById('main').addEventListener('click', onMainClick);
+  /* على مستوى الصفحة كلها: أزرار الشريط السفلي بره #main، ولو سمعنا على #main بس التبويبات مش هتفتح */
+  document.addEventListener('click', onMainClick);
   document.getElementById('main').addEventListener('change', function (e) {
     if (e.target && e.target.id === 'importFile') {
       const f = e.target.files && e.target.files[0];
