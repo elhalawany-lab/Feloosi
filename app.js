@@ -124,6 +124,8 @@ async function boot() {
   document.getElementById('themeBtn').addEventListener('click', function () { toggleTheme(); render(); });
   const upd = document.getElementById('updBtn');
   if (upd) upd.addEventListener('click', checkForUpdate);
+  const pill = document.getElementById('verPill');
+  if (pill) pill.textContent = 'v' + APP_VERSION;
   /* على مستوى الصفحة كلها: أزرار الشريط السفلي بره #main، ولو سمعنا على #main بس التبويبات مش هتفتح */
   document.addEventListener('click', onMainClick);
   document.getElementById('main').addEventListener('change', function (e) {
@@ -145,6 +147,7 @@ async function boot() {
     return;
   }
   render();
+  silentVersionCheck();
   /* التسجيل من غير انتظار حدث load: boot بيشتغل بعد DOMContentLoaded، وload ممكن يكون فات */
   if ('serviceWorker' in navigator) {
     try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
