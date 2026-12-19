@@ -160,3 +160,10 @@ html[data-theme="dark"] .round.paid .rn{color:#a7f3d0}
 .upd-btn:disabled{opacity:.75}
 @keyframes updspin{to{transform:rotate(360deg)}}
 @media (max-width:359px){.upd-btn .upd-lbl{display:none}}
+
+/* رقم النسخة في الهيدر + شريط «فيه نسخة جديدة» */
+.ver-pill{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.2px;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.35);padding:2px 7px;border-radius:999px;margin-inline-start:6px;vertical-align:middle;direction:ltr;unicode-bidi:isolate}
+.upd-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:680px;margin:10px auto 0;padding:10px 12px;border-radius:14px;background:#dbeafe;color:#1e40af;font-size:12.5px;font-weight:800;border:1px solid #bfdbfe}
+html[data-theme="dark"] .upd-banner{background:#12254d;color:#bfdbfe;border-color:#1e3a8a}
+.upd-banner[hidden]{display:none}
+.upd-banner button{border:none;background:var(--grad);color:#fff;font-weight:800;font-size:12.5px;padding:8px 14px;border-radius:11px;min-height:36px}
