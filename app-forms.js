@@ -16,9 +16,10 @@ function moneyHintLive(box, inputSel, hintSel) {
 }
 
 /* ---------- حركة: مصروف أو دخل ---------- */
-function txForm(existing, presetType) {
-  const e = existing || {};
-  let type = e.type || presetType || 'expense';
+function txForm(existing, presetType, preset) {
+  const pre = (presetType && typeof presetType === 'object') ? presetType : (preset || {});
+  const e = existing || pre;
+  let type = e.type || (typeof presetType === 'string' ? presetType : 'expense');
   const box = openModal(`
     <h3>${existing ? (type === 'income' ? S.income : S.expense) + ' — ' + S.edit : (type === 'income' ? 'دخل جديد' : 'مصروف جديد')}</h3>
     <div class="seg" id="txSeg">
