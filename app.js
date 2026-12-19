@@ -150,7 +150,18 @@ async function boot() {
   silentVersionCheck();
   /* التسجيل من غير انتظار حدث load: boot بيشتغل بعد DOMContentLoaded، وload ممكن يكون فات */
   if ('serviceWorker' in navigator) {
-    try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+    try {
+      /* لو الـservice worker الجديد خد السيطرة، نعمل reload مرة واحدة بس عشان الصفحة تبقى على آخر ملفات */
+      if (navigator.serviceWorker.controller) {
+        let reloadedOnce = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (reloadedOnce) return;
+          reloadedOnce = true;
+          location.reload();
+        });
+      }
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    } catch (e) {}
   }
 }
 document.addEventListener('DOMContentLoaded', boot);
