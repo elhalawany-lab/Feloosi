@@ -82,3 +82,22 @@ async function applyUpdate() {
   } catch (e) {}
   location.reload();
 }
+
+/* فحص هادي عند الفتح: لو فيه نسخة أحدث، شريط صغير فوق المحتوى — من غير أي reload تلقائي */
+async function silentVersionCheck() {
+  const bar = document.getElementById('updBanner');
+  if (!bar) return;
+  try {
+    const res = await fetch(VERSION_URL + '?nocache=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const remote = String((data && data.version) || '').trim();
+    if (!/^\d+(\.\d+){0,2}$/.test(remote)) return;
+    if (verCmp(remote, APP_VERSION) <= 0) return;
+    bar.innerHTML = '<span>' + esc(T('upd_banner', { v: remote, c: APP_VERSION })) + '</span>' +
+      '<button type="button" id="updBannerGo">' + esc(S.upd_banner_btn) + '</button>';
+    bar.hidden = false;
+    const go = document.getElementById('updBannerGo');
+    if (go) go.onclick = applyUpdate;
+  } catch (e) { /* مفيش نت؟ مفيش شريط ومفيش إزعاج */ }
+}
