@@ -25,7 +25,8 @@ const ICONS = {
   backup: '<path d="M12 3.6v11.2"/><path d="M8 11l4 4 4-4"/><path d="M4.4 17.4v1.6a1.8 1.8 0 0 0 1.8 1.8h11.6a1.8 1.8 0 0 0 1.8-1.8v-1.6"/>',
   theme: '<circle cx="12" cy="12" r="8.4"/><path d="M12 3.6v16.8a8.4 8.4 0 0 0 0-16.8z" fill="currentColor" stroke="none"/>',
   info: '<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4M12 7.8v.2"/>',
-  list: '<path d="M4 6.6h16M4 12h16M4 17.4h10"/>'
+  list: '<path d="M4 6.6h16M4 12h16M4 17.4h10"/>',
+  money: '<rect x="2.8" y="6" width="18.4" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M6.2 9.4v.2M17.8 14.4v.2"/>'
 };
 function ico(name, size) {
   const s2 = size || 20;
@@ -38,7 +39,7 @@ function billsWord(n) {
   if (n === 2) return S.bills_two;
   return n + ' ' + S.bills_many;
 }
-const SUB_ROUTES = ['report', 'cats', 'backup'];
+const SUB_ROUTES = ['report', 'cats', 'backup', 'salary'];
 
 function navOn(route) {
   return SUB_ROUTES.indexOf(route) >= 0 ? 'more' : route;
@@ -54,7 +55,8 @@ function renderNav() {
 function render() {
   const views = {
     home: viewHome, month: viewMonth, bills: viewBills, jam: viewJam,
-    sol: viewSol, more: viewMore, report: viewReport, cats: viewCats, backup: viewBackup
+    sol: viewSol, more: viewMore, report: viewReport, cats: viewCats, backup: viewBackup,
+    salary: viewSalary
   };
   const main = document.getElementById('main');
   try {
@@ -302,6 +304,7 @@ function viewSol() {
 function viewMore() {
   const themeName = document.documentElement.dataset.theme === 'dark' ? S.theme_dark : S.theme_light;
   return '<div class="card">' +
+    '<button class="linkrow" type="button" data-act="go" data-route="salary"><span class="lr">' + ico('money') + S.sal_title + '</span><span class="ar">‹</span></button>' +
     '<button class="linkrow" type="button" data-act="go" data-route="report"><span class="lr">' + ico('report') + S.report + '</span><span class="ar">‹</span></button>' +
     '<button class="linkrow" type="button" data-act="go" data-route="cats"><span class="lr">' + ico('cats') + S.categories + '</span><span class="ar">‹</span></button>' +
     '<button class="linkrow" type="button" data-act="go" data-route="backup"><span class="lr">' + ico('backup') + S.backup + '</span><span class="ar">‹</span></button>' +
