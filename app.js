@@ -75,6 +75,36 @@ function onMainClick(e) {
     }
     case 'theme': toggleTheme(); render(); break;
     case 'about': showAbout(); break;
+    case 'go-salary': ui.route = 'salary'; render(); break;
+    case 'sal-settings': salarySettingsForm(); break;
+    case 'sal-save-first': {
+      const raw = (document.getElementById('salFirst') || {}).value || '';
+      const p = parseMoney(raw);
+      if (p.empty || !p.ok || p.value <= 0) { toast(p.empty ? S.v_amount_empty : S.v_amount_zero); return; }
+      setMeta('salary', Object.assign({}, state.meta.salary || {}, { manual: p.cents })).then(function () {
+        toast(S.sal_saved); render();
+      });
+      break;
+    }
+    case 'sal-abs-add':
+    case 'sal-abs-del': {
+      const cyc = cycleForDate(todayStr());
+      const adj = salAdj(cyc.key);
+      const next = act === 'sal-abs-add' ? adj.abs + 1 : Math.max(0, adj.abs - 1);
+      setSalAdj(cyc.key, { abs: next, worked: null }).then(function () { render(); });
+      break;
+    }
+    case 'sal-record': {
+      const cyc = cycleForDate(todayStr());
+      const m = cycleMoney(cyc);
+      if (!m) { toast(S.sal_need_title); break; }
+      const cat = (catsOf('income').find(function (c) { return c.name === S.sal_cat; }) || catsOf('income')[0] || {}).id;
+      txForm(null, 'income', {
+        type: 'income', amt: m.cycleTotal, cat_id: cat, date: cyc.payday,
+        note: cyc.label + ' — ' + dateLabel(cyc.start) + ' ← ' + dateLabel(cyc.end)
+      });
+      break;
+    }
     case 'export-json': exportJSON(); break;
     case 'export-csv': exportCSV(); break;
     case 'import-pick': {
