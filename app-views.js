@@ -57,7 +57,15 @@ function render() {
     sol: viewSol, more: viewMore, report: viewReport, cats: viewCats, backup: viewBackup
   };
   const main = document.getElementById('main');
-  main.innerHTML = (views[ui.route] || viewHome)();
+  try {
+    main.innerHTML = (views[ui.route] || viewHome)();
+  } catch (err) {
+    /* شاشة واحدة تبوظ مش توقف التطبيق: الشريط يفضل شغال والرسالة تبان */
+    state.lastError = String((err && err.message) || err);
+    main.innerHTML = '<div class="card"><div class="msg bad">' +
+      esc(T('err_screen', { m: state.lastError })) + '</div>' +
+      '<div class="row-actions"><button class="btn small" data-act="go" data-route="home">' + S.nav_home + '</button></div></div>';
+  }
   renderNav();
   window.scrollTo(0, 0);
 }
