@@ -1,5 +1,7 @@
-/* فلوسي — service worker: أوفلاين كامل بعد أول فتح */
-const CACHE = 'feloosi-v3';
+/* فلوسي — service worker.
+   الشبكة الأول لكل الملفات (HTML/JS/CSS) والكاش بديل للأوفلاين.
+   كده أي نسخة جديدة بتوصل من أول فتحة على النت، ومفيش نسخة قديمة بتقعد متخزنة. */
+const CACHE = 'feloosi-v4';
 const ASSETS = [
   './',
   'index.html',
@@ -12,8 +14,8 @@ const ASSETS = [
   'app-views.js',
   'app-update.js',
   'app.js',
-  'version.json',
   'manifest.webmanifest',
+  'version.json',
   'icon-192.png',
   'icon-512.png'
 ];
@@ -34,13 +36,18 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
-  /* طلبات التحقق من النسخة لازم تروح للسيرفر نفسه، مش الكاش */
+  /* فحص النسخة لازم يروح للسيرفر نفسه */
   if (url.searchParams.has('nocache')) return;
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(resp => {
-      const copy = resp.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
+    fetch(e.request).then(resp => {
+      if (resp && resp.ok) {
+        const copy = resp.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy)).catch(function () {});
+      }
       return resp;
-    }).catch(() => caches.match('index.html')))
+    }).catch(function () {
+      return caches.match(e.request, { ignoreSearch: true })
+        .then(hit => hit || caches.match('index.html', { ignoreSearch: true }));
+    })
   );
 });
