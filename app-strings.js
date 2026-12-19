@@ -124,7 +124,10 @@ const S = {
   upd_later: 'بعدين',
   upd_latest: 'أنت على آخر نسخة ({v})',
   upd_err: 'مش عارف أتأكد من النت دلوقتي — جرّب تاني',
-  upd_updating: 'بحدّث التطبيق...'
+  upd_updating: 'بحدّث التطبيق...',
+  upd_banner: 'فيه نسخة جديدة ({v}) — اللي عندك {c}',
+  upd_banner_btn: 'حدّث',
+  err_screen: 'حصلت مشكلة في الشاشة دي: {m}'
 };
 function T(k, vars) {
   let s = S[k] == null ? k : S[k];
