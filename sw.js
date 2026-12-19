@@ -1,7 +1,7 @@
 /* فلوسي — service worker.
    الشبكة الأول لكل الملفات (HTML/JS/CSS) والكاش بديل للأوفلاين.
    كده أي نسخة جديدة بتوصل من أول فتحة على النت، ومفيش نسخة قديمة بتقعد متخزنة. */
-const CACHE = 'feloosi-v5';
+const CACHE = 'feloosi-v6';
 const ASSETS = [
   './',
   'index.html',
@@ -12,6 +12,7 @@ const ASSETS = [
   'app-backup.js',
   'app-forms.js',
   'app-views.js',
+  'app-salary.js',
   'app-update.js',
   'app.js',
   'manifest.webmanifest',
