@@ -1,5 +1,5 @@
 /* فلوسي — service worker: أوفلاين كامل بعد أول فتح */
-const CACHE = 'feloosi-v2';
+const CACHE = 'feloosi-v3';
 const ASSETS = [
   './',
   'index.html',
